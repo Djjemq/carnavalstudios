@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clients | Carnaval Studios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="carnaval-styles.css">
+</head>
+<body>
+
+    <!-- LANGUAGE SELECTOR -->
+    <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLang('en')" data-lang="en">EN</button>
+        <button class="lang-btn" onclick="setLang('es')" data-lang="es">ES</button>
+        <button class="lang-btn" onclick="setLang('fr')" data-lang="fr">FR</button>
+    </div>
+
+    <!-- MENU BUTTON -->
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+
+    <!-- FULLSCREEN MENU -->
+    <div class="fullscreen-menu" id="fullscreenMenu">
+        <button class="menu-close" onclick="toggleMenu()">✕</button>
+        <a href="index.html" data-i18n="menu_home">Home</a>
+        <a href="index.html#analyze" data-i18n="menu_analyze">Analyze</a>
+        <a href="index.html#design" data-i18n="menu_design">Design</a>
+        <a href="index.html#implement" data-i18n="menu_implement">Implement</a>
+        <a href="index.html#evaluate" data-i18n="menu_evaluate">Evaluate</a>
+        <a href="clients.html" data-i18n="menu_clients">Clients</a>
+        <a href="team.html" data-i18n="menu_team">Team</a>
+        <a href="works.html" data-i18n="menu_works">Our Works</a>
+        <a href="index.html#contact" data-i18n="menu_contact">Contact</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="section hero-section" id="hero">
+        <div class="cloud cloud-1">☁️</div>
+        <div class="cloud cloud-2">☁️</div>
+        <div class="cloud cloud-3">☁️</div>
+        <div class="cloud cloud-4">☁️</div>
+
+        <div class="subpage-balloon">
+            <img src="globoCS.png" alt="Carnaval Studios Balloon" class="subpage-balloon-img">
+        </div>
+
+        <div class="hero-content subpage-hero-content">
+            <h1 class="hero-title">Carnaval<br>Studios</h1>
+        </div>
+
+        <div class="keep-scrolling">
+            <div class="dot-red"></div>
+            <span data-i18n="keep_scrolling">Keep scrolling</span>
+        </div>
+    </section>
+
+<section class="section clients-section" id="clients">
+        <div class="section-label" data-i18n="label_clients">Clients</div>
+
+        <div class="clients-header">
+            <h2 data-i18n="clients_title">Our Clients</h2>
+        </div>
+
+        <div class="clients-grid">
+            <div class="client-card"><img src="https://static.wixstatic.com/media/94945e_c9dfc36d3f0848839699e57055129f35~mv2.png" alt="Fundación Telefónica"></div>
+            <div class="client-card"><img src="https://static.wixstatic.com/media/94945e_8f93e7a147e94834b249aeab78c2b601~mv2.png" alt="APESEG"></div>
+            <div class="client-card"><img src="https://static.wixstatic.com/media/94945e_dd907a1058234034a531dad71531147e~mv2.png" alt="SBS"></div>
+            <div class="client-card"><img src="https://static.wixstatic.com/media/94945e_d97bd534cbba4732becf893c718ecdd2~mv2.png" alt="PUCP"></div>
+            <div class="client-card"><img src="https://static.wixstatic.com/media/94945e_f98e77716c1f4eaf8ae684b8f8ad5bde~mv2.png" alt="UCIC"></div>
+            <div class="client-card"><img src="https://static.wixstatic.com/media/94945e_8bda910bf2854a5c9d619924cebfd3e8~mv2.png" alt="CEPAL"></div>
+            <div class="client-card"><img src="https://static.wixstatic.com/media/94945e_ee35fd8c481a4fe59659c48d74502372~mv2.png" alt="MINEDU"></div>
+            <div class="client-card"><img src="https://static.wixstatic.com/media/94945e_d11a19faf92c419884bad09a1066e88f~mv2.png" alt="Sparkasen"></div>
+        </div>
+
+        <div class="keep-scrolling">
+            <div class="dot-red"></div>
+            <span data-i18n="keep_scrolling">Keep scrolling</span>
+        </div>
+    </section>
+
+<!-- CTA / FOOTER -->
+    <section class="section cta-section" id="contact">
+        <div class="cta-content">
+            <div class="cta-text">
+                <h2 data-i18n="cta_title">Ready to create<br>your own experience?</h2>
+                <p class="cta-footer">© 2026 by JEMQ</p>
+            </div>
+            <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                <span data-i18n="back_to_top">Back to<br>Top</span>
+            </button>
+        </div>
+
+        <div class="contact-form-wrapper">
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="contact_name">Name</label>
+                        <input type="text" name="name" required placeholder="John Doe" data-i18n-placeholder="contact_name_ph">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="contact_email">Email</label>
+                        <input type="email" name="email" required placeholder="john@email.com" data-i18n-placeholder="contact_email_ph">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="contact_subject">Subject</label>
+                    <input type="text" name="subject" placeholder="Project inquiry" data-i18n-placeholder="contact_subject_ph">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="contact_message">Message</label>
+                    <textarea name="message" rows="4" required placeholder="Tell us about your project..." data-i18n-placeholder="contact_message_ph"></textarea>
+                </div>
+                <button type="submit" class="form-submit-btn" data-i18n="contact_submit">Send Message</button>
+                <div class="form-status" id="formStatus"></div>
+            </form>
+        </div>
+    </section>
+
+    <script src="carnaval-config.js"></script>
+
+</body>
+</html>

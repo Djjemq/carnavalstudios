@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Works | Carnaval Studios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="carnaval-styles.css">
+</head>
+<body>
+
+    <!-- LANGUAGE SELECTOR -->
+    <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLang('en')" data-lang="en">EN</button>
+        <button class="lang-btn" onclick="setLang('es')" data-lang="es">ES</button>
+        <button class="lang-btn" onclick="setLang('fr')" data-lang="fr">FR</button>
+    </div>
+
+    <!-- MENU BUTTON -->
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+
+    <!-- FULLSCREEN MENU -->
+    <div class="fullscreen-menu" id="fullscreenMenu">
+        <button class="menu-close" onclick="toggleMenu()">✕</button>
+        <a href="index.html" data-i18n="menu_home">Home</a>
+        <a href="index.html#analyze" data-i18n="menu_analyze">Analyze</a>
+        <a href="index.html#design" data-i18n="menu_design">Design</a>
+        <a href="index.html#implement" data-i18n="menu_implement">Implement</a>
+        <a href="index.html#evaluate" data-i18n="menu_evaluate">Evaluate</a>
+        <a href="clients.html" data-i18n="menu_clients">Clients</a>
+        <a href="team.html" data-i18n="menu_team">Team</a>
+        <a href="works.html" data-i18n="menu_works">Our Works</a>
+        <a href="index.html#contact" data-i18n="menu_contact">Contact</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="section hero-section" id="hero">
+        <div class="cloud cloud-1">☁️</div>
+        <div class="cloud cloud-2">☁️</div>
+        <div class="cloud cloud-3">☁️</div>
+        <div class="cloud cloud-4">☁️</div>
+
+        <div class="subpage-balloon">
+            <img src="globoCS.png" alt="Carnaval Studios Balloon" class="subpage-balloon-img">
+        </div>
+
+        <div class="hero-content subpage-hero-content">
+            <h1 class="hero-title">Carnaval<br>Studios</h1>
+        </div>
+
+        <div class="keep-scrolling">
+            <div class="dot-red"></div>
+            <span data-i18n="keep_scrolling">Keep scrolling</span>
+        </div>
+    </section>
+
+<section class="section works-section" id="works">
+        <div class="section-label" data-i18n="label_works">Our Works</div>
+
+        <div class="works-header">
+            <h2 data-i18n="works_title">Our Works</h2>
+            <p data-i18n="works_subtitle">A selection of projects we've brought to life</p>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+
+        <div class="keep-scrolling">
+            <div class="dot-red"></div>
+            <span data-i18n="keep_scrolling">Keep scrolling</span>
+        </div>
+    </section>
+
+<!-- CTA / FOOTER -->
+    <section class="section cta-section" id="contact">
+        <div class="cta-content">
+            <div class="cta-text">
+                <h2 data-i18n="cta_title">Ready to create<br>your own experience?</h2>
+                <p class="cta-footer">© 2026 by JEMQ</p>
+            </div>
+            <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                <span data-i18n="back_to_top">Back to<br>Top</span>
+            </button>
+        </div>
+
+        <div class="contact-form-wrapper">
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="contact_name">Name</label>
+                        <input type="text" name="name" required placeholder="John Doe" data-i18n-placeholder="contact_name_ph">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="contact_email">Email</label>
+                        <input type="email" name="email" required placeholder="john@email.com" data-i18n-placeholder="contact_email_ph">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="contact_subject">Subject</label>
+                    <input type="text" name="subject" placeholder="Project inquiry" data-i18n-placeholder="contact_subject_ph">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="contact_message">Message</label>
+                    <textarea name="message" rows="4" required placeholder="Tell us about your project..." data-i18n-placeholder="contact_message_ph"></textarea>
+                </div>
+                <button type="submit" class="form-submit-btn" data-i18n="contact_submit">Send Message</button>
+                <div class="form-status" id="formStatus"></div>
+            </form>
+        </div>
+    </section>
+
+    <script src="carnaval-config.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnaval Studios | Learning, Media & Creative Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===================================================
+           🎨 CONFIGURACIÓN RÁPIDA — EDITA AQUÍ
+           No necesitas tocar el resto del CSS. Cambia estos
+           valores y se actualiza todo el sitio.
+           =================================================== */
+        :root {
+            /* --- Colores de marca (íconos, botones, acentos) --- */
+            --color-red: #BF2326;
+            --color-orange: #d37629;
+            --color-teal: #60BB46;
+            --color-yellow: #FABC3C;
+            --color-dark: #0a0a0a;
+            --color-cta-blue: #167abf;
+
+            /* --- Colores de fondo por bloque/sección (degradados) --- */
+            --hero-color-1: #1a0a0a;
+            --hero-color-2: #7e0f00;
+            --hero-color-3: #BF2326;
+            --hero-color-4: #e8a03e;
+
+            --analyze-color-1: #e8a03e;
+            --analyze-color-2: #FABC3C;
+            --analyze-color-3: #3ebce3;
+            --analyze-color-4: #4a93e7;
+
+            --questions-color-1: #4a93e7;
+            --questions-color-2: #d4a843;
+            --questions-color-3: #c4a050;
+
+            --design-color-1: #c4a050;
+            --design-color-2: #2ab5a8;
+            --design-color-3: #5ca7b8;
+            --design-color-4: #feda57;
+            --design-color-5: #d4a843;
+
+            --implement-color-1: #f4a261;
+            --implement-color-2: #e8953a;
+            --implement-color-3: #FABC3C;
+
+            --evaluate-color-1: #FABC3C;
+            --evaluate-color-2: #c44d2e;
+            --evaluate-color-3: #8b1a1a;
+            --evaluate-color-4: #05173a;
+            --evaluate-color-5: #87CEEB;
+
+            --final-color-1: #87CEEB;
+            --final-color-2: #B0E0E6;
+            --final-color-3: #90EE90;
+            --final-color-4: #60BB46;
+
+            /* --- Globo: tamaño y velocidad --- */
+            --balloon-size: 350px;        /* tamaño máx. del globo (secciones de arriba) */
+            --balloon-size-min: 200px;    /* tamaño mín. en pantallas chicas */
+            --balloon-sway-speed: 5s;     /* vaivén del globo: menor = más rápido */
+            --balloon-final-size: 400px;  /* tamaño del globo en la sección final */
+            --balloon-final-size-min: 250px;
+            --balloon-final-speed: 6s;    /* vaivén del globo final */
+
+            /* --- Nubes: tamaño y viento --- */
+            --cloud-scale: 2;   /* 1 = tamaño original. Ej: 1.5 = 50% más grandes */
+            --wind-speed: 0.5;    /* 1 = velocidad original. Ej: 2 = el doble de rápido, 0.5 = mitad */
+
+            /* --- Colores de las letras (títulos y párrafos) --- */
+            --text-heading: #ffffff;         /* color de los títulos grandes (Carnaval Studios, We design and develop, etc.) */
+            --text-body: rgba(255,255,255,0.9); /* color de párrafos/subtítulos sobre fondo oscuro */
+            --questions-text: #1a6b8a;       /* color de las 4 preguntas: "What is the core of your business?" etc. */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: var(--color-dark);
+        }
+
+        /* ===== LANGUAGE SELECTOR ===== */
+        .lang-bar {
+            position: fixed;
+            top: 20px; right: 20px;
+            z-index: 3000;
+            display: flex;
+            gap: 4px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 4px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .lang-btn {
+            padding: 8px 18px;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,0.7);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 25px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .lang-btn:hover { color: #fff; }
+        .lang-btn.active {
+            color: #fff;
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* ===== MENU BUTTON ===== */
+        .menu-btn {
+            position: fixed;
+            top: 20px; left: 20px;
+            z-index: 3000;
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.4);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .menu-btn::before {
+            content: '✦';
+            font-size: 0.7rem;
+        }
+        .menu-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #fff;
+        }
+
+        /* ===== FULLSCREEN MENU ===== */
+        .fullscreen-menu {
+            position: fixed;
+            inset: 0;
+            background: rgba(180, 60, 40, 0.98);
+            z-index: 2500;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        .fullscreen-menu.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .fullscreen-menu a {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .fullscreen-menu a:hover {
+            color: var(--color-orange);
+            transform: translateX(20px);
+        }
+        .fullscreen-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0;
+            width: 0; height: 3px;
+            background: var(--color-orange);
+            transition: width 0.3s;
+        }
+        .fullscreen-menu a:hover::after { width: 100%; }
+        .menu-close {
+            position: absolute;
+            top: 25px; right: 25px;
+            background: none;
+            border: none;
+            font-size: 2.5rem;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .menu-close:hover { transform: rotate(90deg); }
+
+        /* ===== FIXED BALLOON ===== */
+        .balloon-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            width: clamp(var(--balloon-size-min), 25vw, var(--balloon-size));
+            pointer-events: none;
+            transition: transform 0.15s linear;
+            will-change: transform;
+        }
+        .balloon-container img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.4));
+            animation: balloonSway var(--balloon-sway-speed) ease-in-out infinite;
+        }
+        @keyframes balloonSway {
+            0%, 100% { transform: rotate(-2deg) translateY(0); }
+            50% { transform: rotate(2deg) translateY(-20px); }
+        }
+
+        /* ===== PROGRESS DOTS ===== */
+        .progress-dots {
+            position: fixed;
+            top: 50%; right: 30px;
+            transform: translateY(-50%);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .progress-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+        .progress-dot.active {
+            background: var(--color-red);
+            border-color: #fff;
+            transform: scale(1.4);
+        }
+
+        /* ===== SECTION LABEL (top left) ===== */
+        .section-label {
+            position: absolute;
+            top: 30px; left: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: rgba(255,255,255,0.6);
+            z-index: 10;
+        }
+        .section-label::after {
+            content: '';
+            display: inline-block;
+            width: 60px;
+            height: 1px;
+            background: currentColor;
+            margin-left: 15px;
+            vertical-align: middle;
+            opacity: 0.5;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 6rem 2rem;
+            overflow: hidden;
+        }
+
+        /* ===== HERO ===== */
+        .hero-section {
+            background: linear-gradient(180deg, var(--hero-color-1) 0%, var(--hero-color-2) 30%, var(--hero-color-3) 60%, var(--hero-color-4) 100%);
+            position: relative;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 80%, rgba(255,200,100,0.3) 0%, transparent 60%);
+        }
+        .cloud {
+            position: absolute;
+            opacity: 0.6;
+            filter: blur(1px);
+        }
+        .cloud img {
+            width: 100%;
+            height: auto;
+            display: block;
+            mix-blend-mode: screen; /* quita el fondo oscuro de la foto de nube */
+        }
+        .cloud-1 { top: 5%; left: 5%; width: calc(180px * var(--cloud-scale)); animation: cloudFloat calc(25s / var(--wind-speed)) ease-in-out infinite; }
+        .cloud-2 { top: 25%; right: 10%; width: calc(140px * var(--cloud-scale)); animation: cloudFloat calc(30s / var(--wind-speed)) ease-in-out infinite reverse; }
+        .cloud-3 { top: 60%; left: 15%; width: calc(200px * var(--cloud-scale)); animation: cloudFloat calc(35s / var(--wind-speed)) ease-in-out infinite; }
+        .cloud-4 { top: 75%; right: 20%; width: calc(160px * var(--cloud-scale)); animation: cloudFloat calc(28s / var(--wind-speed)) ease-in-out infinite reverse; }
+        @keyframes cloudFloat {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            33% { transform: translateX(30px) translateY(-10px); }
+            66% { transform: translateX(-20px) translateY(5px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: left;
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 2rem;
+            margin-top: -150px;
+        }
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            color: var(--text-heading);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        .hero-subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            font-weight: 400;
+            color: var(--text-body);
+            margin-top: 1rem;
+            max-width: 400px;
+            line-height: 1.5;
+        }
+
+        /* ===== ANALYZE SECTION ===== */
+        .analyze-section {
+            background: linear-gradient(180deg, var(--analyze-color-1) 0%, var(--analyze-color-2) 40%, var(--analyze-color-3) 80%, var(--analyze-color-4) 100%);
+            position: relative;
+        }
+        .analyze-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 150px;
+            background: linear-gradient(to bottom, rgba(232,160,62,0.5), transparent);
+        }
+        .analyze-clouds {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .analyze-cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.25);
+            border-radius: 100px;
+            opacity: 0.6;
+        }
+        .analyze-cloud:nth-child(1) { width: 300px; height: 80px; top: 20%; left: 20%; }
+        .analyze-cloud:nth-child(2) { width: 250px; height: 60px; top: 40%; right: 15%; }
+        .analyze-cloud:nth-child(3) { width: 200px; height: 50px; top: 60%; left: 10%; }
+        .analyze-cloud:nth-child(4) { width: 280px; height: 70px; top: 30%; left: 50%; }
+        .analyze-cloud:nth-child(5) { width: 180px; height: 45px; top: 70%; right: 25%; }
+
+        .analyze-header {
+            position: relative;
+            z-index: 10;
+            text-align: left;
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 3rem;
+            padding: 0 2rem;
+        }
+        .analyze-header h2 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--text-heading);
+            text-transform: uppercase;
+            line-height: 1.2;
+            letter-spacing: 0.02em;
+        }
+        .analyze-header p {
+            font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+            color: var(--text-body);
+            margin-top: 0.5rem;
+            text-transform: lowercase;
+        }
+
+        .analyze-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            width: 100%;
+        }
+        .analyze-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            transition: transform 0.4s;
+        }
+        .analyze-item:hover { transform: translateY(-10px); }
+        .analyze-item .icon-3d {
+            width: 100px; height: 100px;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        .analyze-item .dot-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .analyze-item .dot {
+            width: 10px; height: 10px;
+            background: var(--color-orange);
+            border-radius: 50%;
+        }
+        .analyze-item .line {
+            width: 30px;
+            height: 1px;
+            background: rgba(255,255,255,0.5);
+        }
+        .analyze-item span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-heading);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .keep-scrolling {
+            position: absolute;
+            bottom: 30px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-heading);
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.85;
+        }
+        .keep-scrolling .dot-red {
+            width: 8px; height: 8px;
+            background: var(--color-red);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+        }
+
+        /* ===== QUESTIONS SECTION ===== */
+        .questions-section {
+            background: linear-gradient(180deg, var(--questions-color-1) 0%, var(--questions-color-2) 50%, var(--questions-color-3) 100%);
+            position: relative;
+        }
+        .questions-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 2rem;
+        }
+        .question-item {
+            font-size: clamp(1.2rem, 3vw, 2.2rem);
+            font-weight: 700;
+            color: var(--questions-text);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+        .question-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .question-item:nth-child(2) { transition-delay: 0.15s; }
+        .question-item:nth-child(3) { transition-delay: 0.3s; }
+        .question-item:nth-child(4) { transition-delay: 0.45s; }
+
+        /* ===== ANALYZE COLLAGE (fotos + íconos dispersos) ===== */
+        .people-cluster {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: clamp(420px, 55vw, 620px);
+            margin: 3rem auto 0;
+        }
+        .cluster-photo {
+            position: absolute;
+            border-radius: 26px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5e6d3, #e8d5c0);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            transition: transform 0.4s;
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cluster-photo:hover { transform: scale(1.06) translateY(-6px); }
+        .cluster-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .cluster-icon {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.4s;
+        }
+        .cluster-icon:hover { transform: scale(1.1); }
+        .cluster-icon span { font-size: 1.8rem; }
+        .cluster-icon img { width: 60%; height: 60%; object-fit: contain; }
+
+        /* Posiciones del collage (en % del contenedor). Ajusta left/top/width para mover cada elemento. */
+        .cp-1 { left: 16%; top: 4%;  width: 19%; aspect-ratio: 1; }
+        .cp-2 { left: 40%; top: 0%;  width: 18%; aspect-ratio: 1; }
+        .cp-3 { left: 63%; top: 6%;  width: 19%; aspect-ratio: 1; }
+        .cp-4 { left: 28%; top: 58%; width: 19%; aspect-ratio: 1; }
+
+        .ci-book      { left: 39%; top: 30%; width: 12%; aspect-ratio: 1; background: var(--color-red); }
+        .ci-lightbulb { left: 45%; top: 52%; width: 19%; aspect-ratio: 1; background: var(--color-yellow); }
+        .ci-eye       { left: 60%; top: 34%; width: 10%; aspect-ratio: 1; background: var(--color-teal); }
+        .ci-magnify   { left: 72%; top: 38%; width: 10%; aspect-ratio: 1; background: var(--color-orange); }
+        .ci-venn      { left: 16%; top: 38%; width: 11%; aspect-ratio: 1; background: rgba(255,255,255,0.15); }
+
+        /* Diagrama de venn decorativo (rojo/amarillo/verde) */
+        .venn-icon { position: relative; width: 65%; height: 65%; }
+        .venn-icon span {
+            position: absolute;
+            width: 65%; height: 65%;
+            border-radius: 50%;
+            mix-blend-mode: multiply;
+        }
+        .venn-icon .v-red    { background: var(--color-red);      left: 0;   top: 22%; }
+        .venn-icon .v-yellow { background: var(--color-yellow);   left: 20%; top: 0;   }
+        .venn-icon .v-green  { background: var(--design-color-3); left: 20%; top: 35%; }
+
+        @media (max-width: 768px) {
+            .people-cluster {
+                position: static;
+                height: auto;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.2rem;
+            }
+            .people-cluster .cluster-photo,
+            .people-cluster .cluster-icon {
+                position: static;
+                width: 90px !important;
+                height: 90px !important;
+                aspect-ratio: unset;
+            }
+        }
+
+        /* ===== DESIGN / SERVICES SECTION ===== */
+        .design-section {
+            background: linear-gradient(180deg, var(--design-color-1) 0%, var(--design-color-2) 30%, var(--design-color-3) 60%, var(--design-color-4) 80%, var(--design-color-5) 100%);
+            position: relative;
+            padding: 0 0 5rem;
+            min-height: 100vh;
+        }
+        .design-header {
+            position: relative;
+            z-index: 10;
+            text-align: left;
+            width: 100%;
+            max-width: 1000px;
+            padding: 6rem 2rem 2rem;
+        }
+        .design-header h2 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--text-heading);
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+        .design-header p {
+            font-size: 0.9rem;
+            color: var(--text-body);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .services-showcase {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+            padding: 2rem 1rem;
+        }
+        .services-circle {
+            position: relative;
+            width: 280px; height: 280px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--color-red), var(--color-orange));
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            z-index: 20;
+        }
+        .services-circle .books-icon {
+            width: 150px; height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+        }
+        .services-circle h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* Todos los íconos de servicios se muestran a la vez, sin scroll oculto */
+        .services-scroll {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem 3rem;
+            width: 100%;
+        }
+
+        .service-card {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.4s;
+        }
+        .service-card:hover { transform: translateY(-15px); }
+        .service-card .svc-icon {
+            width: 130px; height: 130px;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+        .service-card .svc-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .service-card .svc-label .dot {
+            width: 10px; height: 10px;
+            background: var(--color-orange);
+            border-radius: 50%;
+        }
+        .service-card .svc-label span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-heading);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            max-width: 120px;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        /* ===== IMPLEMENT SECTION ===== */
+        .implement-section {
+            background: linear-gradient(180deg, var(--implement-color-1) 0%, var(--implement-color-2) 50%, var(--implement-color-3) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .implement-section::before {
+            content: '';
+            position: absolute;
+            top: -100px; left: -10%;
+            width: 50%; height: 300px;
+            background: linear-gradient(135deg, rgba(230,57,70,0.6), rgba(244,162,97,0.3));
+            border-radius: 50%;
+            filter: blur(60px);
+            transform: rotate(-20deg);
+        }
+        .implement-section::after {
+            content: '';
+            position: absolute;
+            bottom: -50px; right: -5%;
+            width: 40%; height: 200px;
+            background: linear-gradient(135deg, rgba(230,57,70,0.5), rgba(244,162,97,0.2));
+            border-radius: 50%;
+            filter: blur(50px);
+            transform: rotate(15deg);
+        }
+
+        .implement-title {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            color: var(--text-heading);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 2rem;
+            text-shadow: 0 6px 30px rgba(0,0,0,0.25);
+        }
+
+        .implement-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 2rem;
+        }
+        .implement-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .implement-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s;
+        }
+        .implement-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px);
+        }
+        .implement-card p {
+            color: var(--text-body);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        /* ===== EVALUATE SECTION ===== */
+        .evaluate-section {
+            background: linear-gradient(180deg, var(--evaluate-color-1) 0%, var(--evaluate-color-2) 30%, var(--evaluate-color-3) 60%, var(--evaluate-color-4) 80%, var(--evaluate-color-5) 100%);
+            position: relative;
+            padding: 0;
+        }
+
+        .evaluate-item {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 4rem 2rem;
+        }
+
+        .evaluate-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+            line-height: 1;
+        }
+        .evaluate-title.clip-text {
+            background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800') center/cover;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .evaluate-title.white-text {
+            color: var(--text-heading);
+        }
+
+        .evaluate-desc {
+            font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+            color: var(--text-body);
+            text-align: center;
+            max-width: 600px;
+            margin-top: 1.5rem;
+            line-height: 1.7;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 30px; height: 30px;
+            animation: sparkleRotate 4s linear infinite;
+        }
+        .sparkle::before, .sparkle::after {
+            content: '';
+            position: absolute;
+            background: #fff;
+        }
+        .sparkle::before {
+            width: 4px; height: 30px;
+            left: 50%; top: 0;
+            transform: translateX(-50%);
+        }
+        .sparkle::after {
+            width: 30px; height: 4px;
+            top: 50%; left: 0;
+            transform: translateY(-50%);
+        }
+        @keyframes sparkleRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .dashed-line {
+            position: absolute;
+            width: 2px;
+            height: 200px;
+            border-left: 2px dashed rgba(255,255,255,0.3);
+        }
+
+        /* ===== FINAL / LANDING SECTION ===== */
+        .final-section {
+            background: linear-gradient(180deg, var(--final-color-1) 0%, var(--final-color-2) 40%, var(--final-color-3) 60%, var(--final-color-4) 100%);
+            position: relative;
+            min-height: 100vh;
+        }
+        .final-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(124,179,66,0.3), transparent);
+        }
+        .field-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 40%;
+            background: linear-gradient(to top, #7CB342, transparent);
+        }
+
+        .final-balloon {
+            position: relative;
+            z-index: 10;
+            width: clamp(var(--balloon-final-size-min), 30vw, var(--balloon-final-size));
+            animation: finalBalloon var(--balloon-final-speed) ease-in-out infinite;
+        }
+        @keyframes finalBalloon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .final-balloon img {
+            width: 100%;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));
+        }
+
+        /* ===== CTA / FOOTER SECTION ===== */
+        .cta-section {
+            background: var(--color-cta-blue);
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 4rem 2rem;
+        }
+        .cta-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+        .cta-text h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--text-heading);
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+        .cta-footer {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .cta-footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: underline;
+        }
+        .back-to-top {
+            width: 150px; height: 150px;
+            background: var(--color-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.4s;
+            border: none;
+            text-decoration: none;
+            text-align: center;
+            line-height: 1.3;
+        }
+        .back-to-top:hover {
+            transform: scale(1.1);
+            background: var(--color-red);
+            box-shadow: 0 15px 40px rgba(230,57,70,0.4);
+        }
+
+        /* ===== CONTACT FORM ===== */
+        .contact-form-wrapper {
+            width: 100%;
+            max-width: 600px;
+            margin: 3rem auto 0;
+            position: relative;
+            z-index: 10;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .form-group label {
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .form-group input,
+        .form-group textarea {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            resize: vertical;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: rgba(255,255,255,0.5); }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-orange);
+            background: rgba(255,255,255,0.18);
+        }
+        .form-submit-btn {
+            align-self: flex-start;
+            background: var(--color-orange);
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.9rem 2.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .form-submit-btn:hover { background: var(--color-red); transform: translateY(-3px); }
+        .form-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .form-status {
+            font-size: 0.85rem;
+            color: #fff;
+            min-height: 1.2em;
+        }
+        .form-status.success { color: #8ee6a0; }
+        .form-status.error { color: #ff9d9d; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .balloon-container { width: 150px; }
+            .analyze-icons { gap: 1.5rem; }
+            .analyze-item .icon-3d { width: 70px; height: 70px; font-size: 1.8rem; }
+            .services-circle { width: 190px; height: 190px; }
+            .services-circle .books-icon { width: 100px; height: 100px; }
+            .services-scroll { gap: 1.5rem 2rem; }
+            .service-card .svc-icon { width: 90px; height: 90px; font-size: 2rem; }
+            .implement-grid { grid-template-columns: 1fr; }
+            .implement-title { font-size: 3rem; }
+            .cta-content { flex-direction: column; text-align: center; }
+            .back-to-top { width: 120px; height: 120px; font-size: 0.8rem; }
+            .progress-dots { right: 15px; }
+            .hero-content { margin-top: -80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LANGUAGE SELECTOR -->
+    <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLang('en')" data-lang="en">EN</button>
+        <button class="lang-btn" onclick="setLang('es')" data-lang="es">ES</button>
+        <button class="lang-btn" onclick="setLang('fr')" data-lang="fr">FR</button>
+    </div>
+
+    <!-- MENU BUTTON -->
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+
+    <!-- FULLSCREEN MENU -->
+    <div class="fullscreen-menu" id="fullscreenMenu">
+        <button class="menu-close" onclick="toggleMenu()">✕</button>
+        <a href="#hero" onclick="toggleMenu()" data-i18n="menu_home">Home</a>
+        <a href="#analyze" onclick="toggleMenu()" data-i18n="menu_analyze">Analyze</a>
+        <a href="#design" onclick="toggleMenu()" data-i18n="menu_design">Design</a>
+        <a href="#implement" onclick="toggleMenu()" data-i18n="menu_implement">Implement</a>
+        <a href="#evaluate" onclick="toggleMenu()" data-i18n="menu_evaluate">Evaluate</a>
+        <a href="#contact" onclick="toggleMenu()" data-i18n="menu_contact">Contact</a>
+    </div>
+
+    <!-- PROGRESS DOTS -->
+    <div class="progress-dots">
+        <div class="progress-dot active" data-section="hero"></div>
+        <div class="progress-dot" data-section="analyze"></div>
+        <div class="progress-dot" data-section="questions"></div>
+        <div class="progress-dot" data-section="design"></div>
+        <div class="progress-dot" data-section="implement"></div>
+        <div class="progress-dot" data-section="evaluate"></div>
+        <div class="progress-dot" data-section="final"></div>
+    </div>
+
+    <!-- FIXED BALLOON (for first sections) -->
+    <div class="balloon-container" id="balloon">
+        <img src="globoCS.png" alt="Carnaval Studios Balloon" id="balloonImg">
+    </div>
+
+    <!-- HERO -->
+    <section class="section hero-section" id="hero">
+        <div class="cloud cloud-1">☁️</div>
+        <div class="cloud cloud-2">☁️</div>
+        <div class="cloud cloud-3">☁️</div>
+        <div class="cloud cloud-4">☁️</div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">Carnaval<br>Studios</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">Your partner for learning, media, and creative solutions.</p>
+        </div>
+
+        <div class="keep-scrolling">
+            <div class="dot-red"></div>
+            <span data-i18n="keep_scrolling">Keep scrolling</span>
+        </div>
+    </section>
+
+    <!-- ANALYZE -->
+    <section class="section analyze-section" id="analyze">
+        <div class="section-label" data-i18n="label_analyze">Analyze</div>
+
+        <div class="analyze-clouds">
+            <div class="analyze-cloud"></div>
+            <div class="analyze-cloud"></div>
+            <div class="analyze-cloud"></div>
+            <div class="analyze-cloud"></div>
+            <div class="analyze-cloud"></div>
+        </div>
+
+        <div class="analyze-header">
+            <h2 data-i18n="analyze_title">We thoroughly analyze</h2>
+            <p data-i18n="analyze_subtitle">your organization, goals, audience, and context using agile methods and diverse tools</p>
+        </div>
+
+        <div class="analyze-icons">
+            <div class="analyze-item">
+                <div class="icon-3d" data-icon="audience">🔭</div>
+                <div class="dot-line">
+                    <div class="dot"></div>
+                    <div class="line"></div>
+                </div>
+                <span data-i18n="pillar_audience">Audience</span>
+            </div>
+            <div class="analyze-item">
+                <div class="icon-3d" data-icon="goals">🎯</div>
+                <div class="dot-line">
+                    <div class="dot"></div>
+                    <div class="line"></div>
+                </div>
+                <span data-i18n="pillar_goals">Goals</span>
+            </div>
+            <div class="analyze-item">
+                <div class="icon-3d" data-icon="organization">🏢</div>
+                <div class="dot-line">
+                    <div class="dot"></div>
+                    <div class="line"></div>
+                </div>
+                <span data-i18n="pillar_org">Organization</span>
+            </div>
+            <div class="analyze-item">
+                <div class="icon-3d" data-icon="context">🗺️</div>
+                <div class="dot-line">
+                    <div class="dot"></div>
+                    <div class="line"></div>
+                </div>
+                <span data-i18n="pillar_context">Context</span>
+            </div>
+            <div class="analyze-item">
+                <div class="icon-3d" data-icon="tools">🧩</div>
+                <div class="dot-line">
+                    <div class="dot"></div>
+                    <div class="line"></div>
+                </div>
+                <span data-i18n="pillar_tools">Tools</span>
+            </div>
+        </div>
+
+        <div class="keep-scrolling">
+            <div class="dot-red"></div>
+            <span data-i18n="keep_scrolling">Keep scrolling</span>
+        </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section class="section questions-section" id="questions">
+        <div class="section-label" data-i18n="label_analyze">Analyze</div>
+
+        <div class="questions-content">
+            <div class="question-item" data-i18n="q1">What is the core of your business?</div>
+            <div class="question-item" data-i18n="q2">What indicators do you want to impact?</div>
+            <div class="question-item" data-i18n="q3">What skills do your employees need to develop?</div>
+            <div class="question-item" data-i18n="q4">What problems do they want to solve?</div>
+
+            <div class="people-cluster">
+                <div class="cluster-photo cp-1" data-icon="avatarProfessional">👩‍💻</div>
+                <div class="cluster-photo cp-2" data-icon="avatarInstructional">👩‍🏫</div>
+                <div class="cluster-photo cp-3" data-icon="avatarUX">🧑‍💻</div>
+                <div class="cluster-photo cp-4" data-icon="avatarDesigner">👨‍🎨</div>
+
+                <div class="cluster-icon ci-book" data-icon="iconBook"><span>📖</span></div>
+                <div class="cluster-icon ci-lightbulb" data-icon="iconLightbulb"><span>💡</span></div>
+                <div class="cluster-icon ci-eye" data-icon="iconEye"><span>👁️</span></div>
+                <div class="cluster-icon ci-magnify" data-icon="iconMagnify"><span>🔍</span></div>
+                <div class="cluster-icon ci-venn">
+                    <div class="venn-icon">
+                        <span class="v-red"></span>
+                        <span class="v-yellow"></span>
+                        <span class="v-green"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="keep-scrolling">
+            <div class="dot-red"></div>
+            <span data-i18n="keep_scrolling">Keep scrolling</span>
+        </div>
+    </section>
+
+    <!-- DESIGN / SERVICES -->
+    <section class="section design-section" id="design">
+        <div class="section-label" data-i18n="label_design">Design</div>
+
+        <div class="design-header">
+            <h2 data-i18n="design_title">We design and develop</h2>
+            <p data-i18n="design_subtitle">personalized learning experiences focused on specific objectives to achieve a meaningful impact.</p>
+        </div>
+
+        <div class="services-showcase">
+            <div class="services-circle">
+                <div class="books-icon" data-icon="servicesMain">📚</div>
+                <h3 data-i18n="our_services">Our<br>Services</h3>
+            </div>
+
+            <div class="services-scroll">
+                <div class="service-card">
+                    <div class="svc-icon" data-icon="needs">📋</div>
+                    <div class="svc-label">
+                        <div class="dot"></div>
+                        <span data-i18n="svc_needs">Needs Assessment</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon" data-icon="onboarding">🚀</div>
+                    <div class="svc-label">
+                        <div class="dot"></div>
+                        <span data-i18n="svc_onboarding">Onboarding Modules</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon" data-icon="micro">💊</div>
+                    <div class="svc-label">
+                        <div class="dot"></div>
+                        <span data-i18n="svc_micro">Microlearning</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon" data-icon="video">🎬</div>
+                    <div class="svc-label">
+                        <div class="dot"></div>
+                        <span data-i18n="svc_video">Learning and Corporate Videos</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon" data-icon="presentations">📊</div>
+                    <div class="svc-label">
+                        <div class="dot"></div>
+                        <span data-i18n="svc_presentations">Interactive Presentations</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon" data-icon="podcast">🎙️</div>
+                    <div class="svc-label">
+                        <div class="dot"></div>
+                        <span data-i18n="svc_podcast">Podcast</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon" data-icon="simulations">🥽</div>
+                    <div class="svc-label">
+                        <div class="dot"></div>
+                        <span data-i18n="svc_simulations">Simulations</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon" data-icon="lms">⚙️</div>
+                    <div class="svc-label">
+                        <div class="dot"></div>
+                        <span data-i18n="svc_lms">ADM and Support LMS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="keep-scrolling">
+            <div class="dot-red"></div>
+            <span data-i18n="keep_scrolling">Keep scrolling</span>
+        </div>
+    </section>
+
+    <!-- IMPLEMENT -->
+    <section class="section implement-section" id="implement">
+        <div class="section-label" data-i18n="label_implement">Implement</div>
+
+        <div class="implement-title" data-i18n="implement_big">Implement</div>
+
+        <div class="implement-content">
+            <div class="implement-grid">
+                <div class="implement-card">
+                    <p data-i18n="implement_1">We ensure the best integration of the learning resources produced. It is ready to launch!</p>
+                </div>
+                <div class="implement-card">
+                    <p data-i18n="implement_2">We can implement on LMS platforms, such as TalentLMS.</p>
+                </div>
+                <div class="implement-card">
+                    <p data-i18n="implement_3">We can also implement on specific devices such as cell phones, laptops, or desktops, or with a custom solution.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="keep-scrolling">
+            <div class="dot-red"></div>
+            <span data-i18n="keep_scrolling">Keep scrolling</span>
+        </div>
+    </section>
+
+    <!-- EVALUATE -->
+    <section class="section evaluate-section" id="evaluate">
+        <div class="evaluate-item">
+            <div class="sparkle" style="top: 30%; left: 20%;"></div>
+            <div class="dashed-line" style="top: 40%; left: 25%;"></div>
+
+            <h2 class="evaluate-title clip-text" data-i18n="eval_title">Evaluate</h2>
+            <p class="evaluate-desc" data-i18n="eval_desc">Measurement enables ongoing tracking of progress and effectiveness.</p>
+
+            <div class="keep-scrolling">
+                <div class="dot-red"></div>
+                <span data-i18n="keep_scrolling">Keep scrolling</span>
+            </div>
+        </div>
+
+        <div class="evaluate-item">
+            <div class="sparkle" style="top: 20%; right: 25%;"></div>
+            <div class="dashed-line" style="top: 30%; right: 30%;"></div>
+
+            <h2 class="evaluate-title clip-text" data-i18n="eval_framework">Framework</h2>
+            <p class="evaluate-desc" data-i18n="eval_framework_desc">We implement a structured approach to assess multiple dimensions of learning initiatives.</p>
+
+            <div class="keep-scrolling">
+                <div class="dot-red"></div>
+                <span data-i18n="keep_scrolling">Keep scrolling</span>
+            </div>
+        </div>
+
+        <div class="evaluate-item">
+            <div class="sparkle" style="top: 25%; left: 30%;"></div>
+            <div class="dashed-line" style="top: 35%; left: 35%;"></div>
+
+            <h2 class="evaluate-title clip-text" data-i18n="eval_metrics">Key Metrics</h2>
+            <p class="evaluate-desc" data-i18n="eval_metrics_desc">Our framework captures user perception, learning outcomes, and behavioral changes.</p>
+
+            <div class="keep-scrolling">
+                <div class="dot-red"></div>
+                <span data-i18n="keep_scrolling">Keep scrolling</span>
+            </div>
+        </div>
+
+        <div class="evaluate-item">
+            <div class="sparkle" style="top: 20%; left: 15%;"></div>
+            <div class="dashed-line" style="top: 30%; left: 20%;"></div>
+
+            <h2 class="evaluate-title white-text" data-i18n="eval_impact">Business Impact</h2>
+            <p class="evaluate-desc" data-i18n="eval_impact_desc">We measure how these changes translate into tangible results for the organization.</p>
+        </div>
+    </section>
+
+    <!-- FINAL / LANDING -->
+    <section class="section final-section" id="final">
+        <div class="field-overlay"></div>
+
+        <div class="final-balloon">
+            <img src="globoCS.png" alt="Carnaval Studios Balloon Landing" id="finalBalloonImg">
+        </div>
+    </section>
+
+    <!-- CTA / FOOTER -->
+    <section class="section cta-section" id="contact">
+        <div class="cta-content">
+            <div class="cta-text">
+                <h2 data-i18n="cta_title">Ready to create<br>your own experience?</h2>
+                <p class="cta-footer">© 2025 Remix by JEMQ credits to Cosmic Scroll. Built on <a href="#">Wix Studio</a></p>
+            </div>
+            <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                <span data-i18n="back_to_top">Back to<br>Top</span>
+            </button>
+        </div>
+
+        <div class="contact-form-wrapper">
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="contact_name">Name</label>
+                        <input type="text" name="name" required placeholder="John Doe" data-i18n-placeholder="contact_name_ph">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="contact_email">Email</label>
+                        <input type="email" name="email" required placeholder="john@email.com" data-i18n-placeholder="contact_email_ph">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="contact_subject">Subject</label>
+                    <input type="text" name="subject" placeholder="Project inquiry" data-i18n-placeholder="contact_subject_ph">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="contact_message">Message</label>
+                    <textarea name="message" rows="4" required placeholder="Tell us about your project..." data-i18n-placeholder="contact_message_ph"></textarea>
+                </div>
+                <button type="submit" class="form-submit-btn" data-i18n="contact_submit">Send Message</button>
+                <div class="form-status" id="formStatus"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- TRANSLATIONS -->
+    <script>
+        /* ===================================================
+           ⚙️ CONFIGURACIÓN GENERAL DEL SITIO — EDITA AQUÍ
+           =================================================== */
+        const SITE_CONFIG = {
+
+            // --- Imágenes principales del globo y la nube ---
+            images: {
+                balloon: 'globoCS.png',       // globo fijo (secciones de arriba)
+                balloonFinal: 'globoCS.png',  // globo de la sección final
+                cloud: 'nube.png'             // nube real del Hero (deja "" para usar el emoji ☁️)
+            },
+
+            // --- Íconos: deja "" para usar el emoji por defecto ---
+            // Cuando tengas un archivo nuevo, solo cambia la ruta aquí.
+            icons: {
+                // Sección "Analyze"
+                audience: 'Audience.png',
+                goals: 'Goals.png',
+                organization: 'Organization.png',
+                context: 'Context.png',
+                tools: 'Tools.png',
+                // Círculo central "Our Services"
+                servicesMain: 'our services.png',
+                // Tarjetas de servicios
+                needs: 'needs_assessment.png',
+                onboarding: 'onboarding.png',
+                micro: 'microlearning.png',
+                video: 'Audiovisual_production.png',
+                presentations: 'interactive presentation.png',
+                podcast: 'Podcast.png',
+                simulations: 'simulation.png',
+                lms: 'adm and support lms.png',
+                // Avatares del collage de personas (sección Analyze)
+                avatarProfessional: 'profesional.png',
+                avatarDesigner: 'dibujante.png',
+                avatarInstructional: 'instrucional.png',
+                avatarUX: 'ux.png',
+                // Insignias decorativas del collage (deja "" para usar el emoji)
+                iconBook: '',
+                iconLightbulb: '',
+                iconEye: '',
+                iconMagnify: ''
+            },
+
+            // --- Globo: velocidad de descenso al hacer scroll ---
+            // Más bajo = el globo baja más lento. Más alto = baja más rápido.
+            balloonScrollSpeed: 0.7,
+
+            // --- Formulario de contacto ---
+            // Opción A (recomendada): crea una cuenta gratis en https://formspree.io,
+            // crea un formulario y pega aquí la URL que te dan
+            // (algo como 'https://formspree.io/f/xxxxxxxx'). Los mensajes te llegarán al email.
+            // Opción B: deja esto vacío ('') y el formulario se abrirá como un
+            // correo prellenado usando el programa de correo del visitante.
+            contactFormAction: '',
+            contactFormEmail: 'djjemq@gmail.com'
+        };
+
+        const translations = {
+            en: {
+                menu_home: "Home", menu_analyze: "Analyze", menu_design: "Design",
+                menu_implement: "Implement", menu_evaluate: "Evaluate", menu_contact: "Contact",
+                hero_subtitle: "Your partner for learning, media, and creative solutions.",
+                label_analyze: "Analyze", label_design: "Design", label_implement: "Implement",
+                analyze_title: "We thoroughly analyze",
+                analyze_subtitle: "your organization, goals, audience, and context using agile methods and diverse tools",
+                pillar_audience: "Audience", pillar_goals: "Goals", pillar_org: "Organization",
+                pillar_context: "Context", pillar_tools: "Tools",
+                keep_scrolling: "Keep scrolling",
+                q1: "What is the core of your business?",
+                q2: "What indicators do you want to impact?",
+                q3: "What skills do your employees need to develop?",
+                q4: "What problems do they want to solve?",
+                design_title: "We design and develop",
+                design_subtitle: "personalized learning experiences focused on specific objectives to achieve a meaningful impact.",
+                our_services: "Our Services",
+                svc_needs: "Needs Assessment", svc_onboarding: "Onboarding Modules",
+                svc_micro: "Microlearning", svc_video: "Learning and Corporate Videos",
+                svc_presentations: "Interactive Presentations", svc_podcast: "Podcast",
+                svc_simulations: "Simulations", svc_lms: "ADM and Support LMS",
+                implement_big: "Implement",
+                implement_1: "We ensure the best integration of the learning resources produced. It is ready to launch!",
+                implement_2: "We can implement on LMS platforms, such as TalentLMS.",
+                implement_3: "We can also implement on specific devices such as cell phones, laptops, or desktops, or with a custom solution.",
+                eval_title: "Evaluate",
+                eval_desc: "Measurement enables ongoing tracking of progress and effectiveness.",
+                eval_framework: "Framework",
+                eval_framework_desc: "We implement a structured approach to assess multiple dimensions of learning initiatives.",
+                eval_metrics: "Key Metrics",
+                eval_metrics_desc: "Our framework captures user perception, learning outcomes, and behavioral changes.",
+                eval_impact: "Business Impact",
+                eval_impact_desc: "We measure how these changes translate into tangible results for the organization.",
+                cta_title: "Ready to create your own experience?",
+                back_to_top: "Back to Top",
+                contact_name: "Name", contact_name_ph: "John Doe",
+                contact_email: "Email", contact_email_ph: "john@email.com",
+                contact_subject: "Subject", contact_subject_ph: "Project inquiry",
+                contact_message: "Message", contact_message_ph: "Tell us about your project...",
+                contact_submit: "Send Message",
+                contact_success: "Thanks! Your message has been sent.",
+                contact_error: "Something went wrong. Please try again."
+            },
+            es: {
+                menu_home: "Inicio", menu_analyze: "Analizar", menu_design: "Diseñar",
+                menu_implement: "Implementar", menu_evaluate: "Evaluar", menu_contact: "Contacto",
+                hero_subtitle: "Tu socio para el aprendizaje, los medios y soluciones creativas.",
+                label_analyze: "Analizar", label_design: "Diseñar", label_implement: "Implementar",
+                analyze_title: "Analizamos a fondo",
+                analyze_subtitle: "tu organización, objetivos, audiencia y contexto utilizando métodos ágiles y diversas herramientas",
+                pillar_audience: "Audiencia", pillar_goals: "Objetivos", pillar_org: "Organización",
+                pillar_context: "Contexto", pillar_tools: "Herramientas",
+                keep_scrolling: "Sigue bajando",
+                q1: "¿Cuál es el núcleo de tu negocio?",
+                q2: "¿Qué indicadores quieres impactar?",
+                q3: "¿Qué habilidades necesitan desarrollar tus empleados?",
+                q4: "¿Qué problemas quieren resolver?",
+                design_title: "Diseñamos y desarrollamos",
+                design_subtitle: "experiencias de aprendizaje personalizadas enfocadas en objetivos específicos para lograr un impacto significativo.",
+                our_services: "Nuestros Servicios",
+                svc_needs: "Evaluación de Necesidades", svc_onboarding: "Módulos de Bienvenida",
+                svc_micro: "Microaprendizaje", svc_video: "Videos de Aprendizaje y Corporativos",
+                svc_presentations: "Presentaciones Interactivas", svc_podcast: "Podcast",
+                svc_simulations: "Simulaciones", svc_lms: "Admin y Soporte LMS",
+                implement_big: "Implementar",
+                implement_1: "Aseguramos la mejor integración de los recursos de aprendizaje producidos. ¡Está listo para lanzarse!",
+                implement_2: "Podemos implementar en plataformas LMS, como TalentLMS.",
+                implement_3: "También podemos implementar en dispositivos específicos como celulares, laptops o desktops, o con una solución personalizada.",
+                eval_title: "Evaluar",
+                eval_desc: "La medición permite un seguimiento continuo del progreso y la efectividad.",
+                eval_framework: "Marco de Trabajo",
+                eval_framework_desc: "Implementamos un enfoque estructurado para evaluar múltiples dimensiones de las iniciativas de aprendizaje.",
+                eval_metrics: "Métricas Clave",
+                eval_metrics_desc: "Nuestro marco captura la percepción del usuario, los resultados de aprendizaje y los cambios de comportamiento.",
+                eval_impact: "Impacto en el Negocio",
+                eval_impact_desc: "Medimos cómo estos cambios se traducen en resultados tangibles para la organización.",
+                cta_title: "¿Listo para crear tu propia experiencia?",
+                back_to_top: "Volver Arriba",
+                contact_name: "Nombre", contact_name_ph: "Juan Pérez",
+                contact_email: "Correo", contact_email_ph: "juan@correo.com",
+                contact_subject: "Asunto", contact_subject_ph: "Consulta de proyecto",
+                contact_message: "Mensaje", contact_message_ph: "Cuéntanos sobre tu proyecto...",
+                contact_submit: "Enviar Mensaje",
+                contact_success: "¡Gracias! Tu mensaje fue enviado.",
+                contact_error: "Algo salió mal. Intenta de nuevo."
+            },
+            fr: {
+                menu_home: "Accueil", menu_analyze: "Analyser", menu_design: "Concevoir",
+                menu_implement: "Implémenter", menu_evaluate: "Évaluer", menu_contact: "Contact",
+                hero_subtitle: "Votre partenaire pour l'apprentissage, les médias et les solutions créatives.",
+                label_analyze: "Analyser", label_design: "Concevoir", label_implement: "Implémenter",
+                analyze_title: "Nous analysons en profondeur",
+                analyze_subtitle: "votre organisation, vos objectifs, votre audience et votre contexte en utilisant des méthodes agiles et divers outils",
+                pillar_audience: "Audience", pillar_goals: "Objectifs", pillar_org: "Organisation",
+                pillar_context: "Contexte", pillar_tools: "Outils",
+                keep_scrolling: "Continuez à défiler",
+                q1: "Quel est le cœur de votre entreprise?",
+                q2: "Quels indicateurs voulez-vous impacter?",
+                q3: "Quelles compétences vos employés doivent-ils développer?",
+                q4: "Quels problèmes veulent-ils résoudre?",
+                design_title: "Nous concevons et développons",
+                design_subtitle: "des expériences d'apprentissage personnalisées axées sur des objectifs spécifiques pour avoir un impact significatif.",
+                our_services: "Nos Services",
+                svc_needs: "Évaluation des Besoins", svc_onboarding: "Modules d'Intégration",
+                svc_micro: "Micro-Apprentissage", svc_video: "Vidéos d'Apprentissage et Corporatives",
+                svc_presentations: "Présentations Interactives", svc_podcast: "Podcast",
+                svc_simulations: "Simulations", svc_lms: "Admin et Support LMS",
+                implement_big: "Implémenter",
+                implement_1: "Nous assurons la meilleure intégration des ressources d'apprentissage produites. C'est prêt à être lancé!",
+                implement_2: "Nous pouvons implémenter sur des plateformes LMS, comme TalentLMS.",
+                implement_3: "Nous pouvons aussi implémenter sur des appareils spécifiques comme des téléphones, ordinateurs portables ou de bureau, ou avec une solution personnalisée.",
+                eval_title: "Évaluer",
+                eval_desc: "La mesure permet un suivi continu des progrès et de l'efficacité.",
+                eval_framework: "Cadre de Travail",
+                eval_framework_desc: "Nous implémentons une approche structurée pour évaluer plusieurs dimensions des initiatives d'apprentissage.",
+                eval_metrics: "Métriques Clés",
+                eval_metrics_desc: "Notre cadre capture la perception des utilisateurs, les résultats d'apprentissage et les changements de comportement.",
+                eval_impact: "Impact sur l'Entreprise",
+                eval_impact_desc: "Nous mesurons comment ces changements se traduisent en résultats tangibles pour l'organisation.",
+                cta_title: "Prêt à créer votre propre expérience?",
+                back_to_top: "Retour en Haut",
+                contact_name: "Nom", contact_name_ph: "Jean Dupont",
+                contact_email: "Email", contact_email_ph: "jean@email.com",
+                contact_subject: "Sujet", contact_subject_ph: "Demande de projet",
+                contact_message: "Message", contact_message_ph: "Parlez-nous de votre projet...",
+                contact_submit: "Envoyer",
+                contact_success: "Merci ! Votre message a été envoyé.",
+                contact_error: "Une erreur s'est produite. Veuillez réessayer."
+            }
+        };
+
+        function setLang(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.dataset.i18nPlaceholder;
+                if (translations[lang] && translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+            document.documentElement.lang = lang;
+            localStorage.setItem('carnaval-lang', lang);
+        }
+
+        // Aplica las rutas de imágenes configuradas en SITE_CONFIG.images
+        function applyImages() {
+            const balloonImg = document.getElementById('balloonImg');
+            if (balloonImg && SITE_CONFIG.images.balloon) balloonImg.src = SITE_CONFIG.images.balloon;
+            const finalBalloonImg = document.getElementById('finalBalloonImg');
+            if (finalBalloonImg && SITE_CONFIG.images.balloonFinal) finalBalloonImg.src = SITE_CONFIG.images.balloonFinal;
+
+            if (SITE_CONFIG.images.cloud) {
+                document.querySelectorAll('.cloud').forEach(el => {
+                    el.innerHTML = `<img src="${SITE_CONFIG.images.cloud}" alt="cloud">`;
+                });
+            }
+        }
+
+        // Reemplaza los emojis por imágenes cuando hay una ruta configurada en SITE_CONFIG.icons
+        function applyIcons() {
+            document.querySelectorAll('[data-icon]').forEach(el => {
+                const path = SITE_CONFIG.icons[el.dataset.icon];
+                if (!path) return;
+                // Los avatares (fotos de personas) llenan todo el círculo.
+                // El ícono "Our Services" es el más grande (representa la marca).
+                // El resto de íconos se muestra grande y transparente, sin caja de fondo.
+                const isAvatar = el.classList.contains('person-circle') || el.classList.contains('cluster-photo');
+                const isServicesMain = el.dataset.icon === 'servicesMain';
+                let style;
+                if (isAvatar) {
+                    style = 'width:100%;height:100%;object-fit:cover;';
+                } else if (isServicesMain) {
+                    style = 'width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.25));';
+                } else {
+                    style = 'width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.2));';
+                }
+                el.innerHTML = `<img src="${path}" alt="${el.dataset.icon}" style="${style}">`;
+            });
+        }
+
+        // Envío del formulario de contacto
+        function initContactForm() {
+            const form = document.getElementById('contactForm');
+            if (!form) return;
+            const status = document.getElementById('formStatus');
+            const btn = form.querySelector('.form-submit-btn');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const lang = document.documentElement.lang || 'en';
+                const t = translations[lang] || translations.en;
+                const data = new FormData(form);
+
+                if (SITE_CONFIG.contactFormAction) {
+                    btn.disabled = true;
+                    fetch(SITE_CONFIG.contactFormAction, {
+                        method: 'POST',
+                        body: data,
+                        headers: { 'Accept': 'application/json' }
+                    }).then(res => {
+                        if (!res.ok) throw new Error('send failed');
+                        status.textContent = t.contact_success;
+                        status.className = 'form-status success';
+                        form.reset();
+                    }).catch(() => {
+                        status.textContent = t.contact_error;
+                        status.className = 'form-status error';
+                    }).finally(() => { btn.disabled = false; });
+                } else {
+                    const subject = data.get('subject') || 'New contact form message';
+                    const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`;
+                    window.location.href = `mailto:${SITE_CONFIG.contactFormEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                    status.textContent = t.contact_success;
+                    status.className = 'form-status success';
+                }
+            });
+        }
+
+        function toggleMenu() {
+            document.getElementById('fullscreenMenu').classList.toggle('active');
+        }
+
+        // Balloon parallax
+        const balloon = document.getElementById('balloon');
+        const finalBalloon = document.querySelector('.final-balloon');
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const maxScroll = document.body.scrollHeight - window.innerHeight;
+            const progress = Math.min(scrolled / (maxScroll * SITE_CONFIG.balloonScrollSpeed), 1);
+
+            // Balloon descends as user scrolls
+            const translateY = -40 + (progress * 80);
+            const scale = 1 - (progress * 0.2);
+            const rotate = Math.sin(scrolled * 0.001) * 3;
+
+            if (balloon) {
+                balloon.style.transform = `translate(-50%, ${translateY}%) scale(${scale}) rotate(${rotate}deg)`;
+
+                // Hide balloon near final section
+                const finalSection = document.getElementById('final');
+                const finalRect = finalSection.getBoundingClientRect();
+                if (finalRect.top < window.innerHeight) {
+                    balloon.style.opacity = Math.max(0, finalRect.top / window.innerHeight);
+                } else {
+                    balloon.style.opacity = 1;
+                }
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = { threshold: 0.2 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.question-item').forEach(el => observer.observe(el));
+
+        // Progress dots
+        const sections = ['hero', 'analyze', 'questions', 'design', 'implement', 'evaluate', 'final'];
+        const dots = document.querySelectorAll('.progress-dot');
+
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY + window.innerHeight / 2;
+
+            sections.forEach((sectionId, index) => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const rect = section.getBoundingClientRect();
+                    const sectionTop = rect.top + window.scrollY;
+                    const sectionBottom = sectionTop + rect.height;
+
+                    if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+                        dots.forEach(d => d.classList.remove('active'));
+                        if (dots[index]) dots[index].classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Load saved language
+        const savedLang = localStorage.getItem('carnaval-lang') || 'en';
+        setLang(savedLang);
+        applyImages();
+        applyIcons();
+        initContactForm();
+    </script>
+
+</body>
+</html>
