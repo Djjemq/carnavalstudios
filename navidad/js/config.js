@@ -40,6 +40,7 @@ export function resolveRuntimeConfig() {
   return {
     mode,
     isClient: mode === 'client',
+    isStandalone: Boolean(boot.standalone),
     isAdmin,
     assetBase,
     logos: {

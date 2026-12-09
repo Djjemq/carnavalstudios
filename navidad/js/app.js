@@ -33,10 +33,11 @@ function readInitialState() {
     place: pick('p', OPTION_KEYS.place, 'ocean'),
     flavor: pick('f', OPTION_KEYS.flavor, 'chocolate'),
     wish: pick('w', OPTION_KEYS.wish, 'love'),
-    theme: params.get('t') === 'light' ? 'light' : 'dark',
+    theme: params.get('t') === 'dark' ? 'dark' : 'light',
     view: hasSharedChoices ? 'reveal' : 'builder',
     hasRevealedOnce: hasSharedChoices,
     isSharedCard: hasSharedChoices,
+    messageExpanded: false,
     soundOn: false,
     downloading: false,
     adminOpen: runtime.isAdmin,
@@ -59,6 +60,16 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function trackEvent(path, title) {
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({ path, title, event: true });
+    }
+  } catch {
+    // ignore analytics errors
+  }
 }
 
 function getCopy() {
@@ -100,9 +111,9 @@ function maybeStartAmbientMusic(explicitTrack) {
 
 function buildShareUrl({ overrideName, overrideMode, overrideLang, includeChoices = true } = {}) {
   const url = new URL(window.location.href);
-  const targetMode = overrideMode || runtime.mode;
+  const targetMode = runtime.isStandalone ? runtime.mode : (overrideMode || runtime.mode);
 
-  if (overrideMode) {
+  if (!runtime.isStandalone && overrideMode) {
     const cleanPath = url.pathname.replace(/\/clientes\/?(index\.html)?$/, '/').replace(/\/index\.html$/, '/');
     url.pathname = targetMode === 'client' ? `${cleanPath}clientes/` : cleanPath;
   }
@@ -110,7 +121,7 @@ function buildShareUrl({ overrideName, overrideMode, overrideLang, includeChoice
   url.search = '';
   const p = url.searchParams;
 
-  if (!url.pathname.includes('/clientes') && targetMode === 'client') {
+  if (!runtime.isStandalone && !url.pathname.includes('/clientes') && targetMode === 'client') {
     p.set('m', 'pro');
   }
 
@@ -126,7 +137,7 @@ function buildShareUrl({ overrideName, overrideMode, overrideLang, includeChoice
     p.set('h', state.hobby);
     p.set('f', state.flavor);
     p.set('w', state.wish);
-    if (state.theme === 'light') p.set('t', 'light');
+    if (state.theme === 'dark') p.set('t', 'dark');
   }
 
   return url.toString();
@@ -330,8 +341,23 @@ function renderCardHTML(copy) {
         </div>
 
         <div class="card-message">
-          <p>${escapeHtml(opening)}</p>
           <p class="card-closing">${escapeHtml(closing)}</p>
+          <div class="card-expand-wrap">
+            <button
+              type="button"
+              id="toggle-message-btn"
+              class="card-expand-btn ${state.messageExpanded ? 'expanded' : ''}"
+              aria-expanded="${state.messageExpanded ? 'true' : 'false'}"
+            >
+              <span>${escapeHtml(state.messageExpanded ? copy.hideFullMsgBtn : copy.showFullMsgBtn)}</span>
+              <span class="expand-chevron" aria-hidden="true">${state.messageExpanded ? '▴' : '▾'}</span>
+            </button>
+          </div>
+          ${
+            state.messageExpanded
+              ? `<p class="card-opening-expanded">${escapeHtml(opening)}</p>`
+              : ''
+          }
         </div>
 
         <div class="card-footer ${runtime.isClient ? 'is-client' : 'is-personal'}">
@@ -415,13 +441,18 @@ function renderAdminModal(copy) {
           <input id="admin-name" class="name-input" type="text" value="${escapeHtml(state.adminName || '')}" placeholder="Ej. Sofía" />
         </div>
 
+        ${
+          runtime.isStandalone
+            ? ''
+            : `
         <div class="modal-field">
           <label for="admin-mode">${escapeHtml(copy.adminMode)}</label>
           <select id="admin-mode" class="modal-select">
             <option value="personal" ${(state.adminMode || runtime.mode) === 'personal' ? 'selected' : ''}>${escapeHtml(copy.adminModePersonal)}</option>
             <option value="client" ${(state.adminMode || runtime.mode) === 'client' ? 'selected' : ''}>${escapeHtml(copy.adminModeClient)}</option>
           </select>
-        </div>
+        </div>`
+        }
 
         <div class="modal-field">
           <label for="admin-lang">${escapeHtml(copy.adminLang)}</label>
@@ -555,11 +586,11 @@ function renderApp() {
           </div>
 
           <div class="theme-toggle" role="group" aria-label="Card Edition">
-            <button type="button" class="theme-btn ${state.theme === 'dark' ? 'active' : ''}" data-theme="dark">
-              ${escapeHtml(copy.themeDark)}
-            </button>
             <button type="button" class="theme-btn ${state.theme === 'light' ? 'active' : ''}" data-theme="light">
               ${escapeHtml(copy.themeLight)}
+            </button>
+            <button type="button" class="theme-btn ${state.theme === 'dark' ? 'active' : ''}" data-theme="dark">
+              ${escapeHtml(copy.themeDark)}
             </button>
           </div>
         </div>
@@ -591,6 +622,7 @@ function renderApp() {
   `;
 
   bindEvents();
+  bindCardInternalEvents();
   if (!isOnboarding) {
     mountSnowAndTilt();
   }
@@ -611,7 +643,18 @@ function updateCardOnly() {
 
   wrapper.innerHTML = renderCardHTML(copy);
   syncAmbientBackdrop();
+  bindCardInternalEvents();
   mountSnowAndTilt();
+}
+
+function bindCardInternalEvents() {
+  const toggleBtn = document.getElementById('toggle-message-btn');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      state.messageExpanded = !state.messageExpanded;
+      updateCardOnly();
+    });
+  }
 }
 
 function mountSnowAndTilt() {
@@ -750,6 +793,8 @@ function bindEvents() {
       state.hasRevealedOnce = true;
       state.view = 'reveal';
       state.isSharedCard = false;
+      state.messageExpanded = false;
+      trackEvent('evento/descubrir-tarjeta', 'Tarjeta descubierta');
       audioEngine.playChime();
       renderApp();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -767,6 +812,7 @@ function bindEvents() {
         if (state.soundOn) audioEngine.setTrack('intro');
       }
       state.view = 'builder';
+      state.messageExpanded = false;
       renderApp();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -783,6 +829,7 @@ function bindEvents() {
       downloadBtn.textContent = `↓ ${copy.downloadingBtn}`;
       try {
         await exportCardToPNG({ state, copy, runtimeConfig: runtime });
+        trackEvent('evento/descargar-png', 'PNG descargado');
         showToast(copy.downloadedToast);
       } catch (err) {
         console.error('PNG export failed:', err);
@@ -800,6 +847,7 @@ function bindEvents() {
     shareBtn.addEventListener('click', async () => {
       const copy = getCopy();
       const shareUrl = buildShareUrl({ includeChoices: true });
+      trackEvent('evento/compartir-enlace', 'Enlace compartido');
       if (navigator.share) {
         try {
           await navigator.share({

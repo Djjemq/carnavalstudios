@@ -655,7 +655,62 @@ body::before {
   font-weight: 600;
   line-height: 1.44;
   letter-spacing: -0.005em;
-  color: var(--card-accent, #ebc87e);
+  color: #f3ce7e;
+}
+
+.holiday-card.theme-light .card-message .card-closing {
+  color: #9a6c1c;
+}
+
+.card-expand-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.card-expand-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(243, 206, 126, 0.35);
+  background: rgba(243, 206, 126, 0.1);
+  color: #f5dfb0;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.card-expand-btn:hover {
+  background: rgba(243, 206, 126, 0.2);
+  border-color: rgba(243, 206, 126, 0.65);
+  transform: translateY(-1px);
+}
+
+.holiday-card.theme-light .card-expand-btn {
+  border-color: rgba(154, 108, 28, 0.34);
+  background: rgba(154, 108, 28, 0.08);
+  color: #845b14;
+}
+
+.holiday-card.theme-light .card-expand-btn:hover {
+  background: rgba(154, 108, 28, 0.16);
+  border-color: rgba(154, 108, 28, 0.58);
+}
+
+.expand-chevron {
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+.card-opening-expanded {
+  margin-top: 4px !important;
+  animation: fadeSlideUp 260ms ease-out;
 }
 
 /* Interactive Charms Row */

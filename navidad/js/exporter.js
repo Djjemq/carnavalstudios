@@ -190,21 +190,23 @@ export async function exportCardToPNG({ state, copy, runtimeConfig }) {
     isClient: runtimeConfig.isClient,
   });
 
-  ctx.font = '400 29px "Plus Jakarta Sans", -apple-system, sans-serif';
-  ctx.fillStyle = isLight ? 'rgba(31, 36, 44, 0.86)' : 'rgba(248, 243, 231, 0.9)';
-  const openingLines = wrapText(ctx, opening, W - 200);
-  openingLines.forEach((line) => {
-    ctx.fillText(line, W / 2, y);
-    y += 45;
-  });
-
-  y += 28;
+  // 1) Golden 2027 Wish first (festive Fraunces)
   ctx.font = '600 42px "Fraunces", Georgia, serif';
-  ctx.fillStyle = pal.accent;
+  ctx.fillStyle = isLight ? '#9a6c1c' : '#f3ce7e';
   const closingLines = wrapText(ctx, closing, W - 200);
   closingLines.forEach((line) => {
     ctx.fillText(line, W / 2, y);
     y += 54;
+  });
+
+  // 2) Full personalized message underneath
+  y += 22;
+  ctx.font = '400 28px "Plus Jakarta Sans", -apple-system, sans-serif';
+  ctx.fillStyle = isLight ? 'rgba(31, 36, 44, 0.84)' : 'rgba(248, 243, 231, 0.9)';
+  const openingLines = wrapText(ctx, opening, W - 200);
+  openingLines.forEach((line) => {
+    ctx.fillText(line, W / 2, y);
+    y += 43;
   });
 
   // 8. Footer Divider + Signature or Client PNG Logo on the side
