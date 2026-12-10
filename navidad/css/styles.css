@@ -989,6 +989,324 @@ body::before {
 /* ==========================================================================
    Animations & Responsive
    ========================================================================== */
+/* ==========================================================================
+   Grand Gift-Unwrapping Reveal Animation (~1.9s)
+   ========================================================================== */
+.holiday-card.is-revealing {
+  animation: giftBoxEnter 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.holiday-card.is-revealing .snow-canvas {
+  z-index: 14;
+}
+
+.holiday-card.is-revealing .card-scene {
+  animation: sceneRevealBloom 1000ms cubic-bezier(0.22, 1, 0.36, 1) 760ms both;
+}
+
+.holiday-card.is-revealing .card-recipient-block {
+  animation: contentRevealRise 680ms cubic-bezier(0.22, 1, 0.36, 1) 920ms both;
+}
+
+.holiday-card.is-revealing .card-message {
+  animation: contentRevealRise 720ms cubic-bezier(0.22, 1, 0.36, 1) 1060ms both;
+}
+
+.holiday-card.is-revealing .card-footer {
+  animation: contentRevealRise 680ms cubic-bezier(0.22, 1, 0.36, 1) 1180ms both;
+}
+
+/* Luxury Gift-Wrap Overlay */
+.gift-wrap-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  perspective: 1100px;
+}
+
+/* Two velvet festive wrapping paper doors */
+.gift-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(255, 224, 145, 0.24) 0 2px, transparent 3px),
+    radial-gradient(circle at 74% 68%, rgba(255, 224, 145, 0.22) 0 2px, transparent 3px),
+    radial-gradient(circle at 52% 45%, rgba(255, 240, 195, 0.14) 0 1.5px, transparent 2.5px),
+    linear-gradient(155deg, #6e1627 0%, #4b0d1b 52%, #2c0711 100%);
+  background-size: 64px 64px, 76px 76px, 48px 48px, 100% 100%;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+  will-change: transform, opacity;
+}
+
+.gift-door-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1px solid rgba(246, 209, 128, 0.35);
+  animation: unwrapLeftDoor 860ms cubic-bezier(0.65, 0, 0.25, 1) 780ms forwards;
+}
+
+.gift-door-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1px solid rgba(246, 209, 128, 0.35);
+  animation: unwrapRightDoor 860ms cubic-bezier(0.65, 0, 0.25, 1) 780ms forwards;
+}
+
+/* Metallic Gold Satin Ribbons */
+.gift-ribbon-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 34px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    #b6842c 0%,
+    #f3d282 28%,
+    #fff1c2 50%,
+    #e0b151 74%,
+    #9f6f1f 100%
+  );
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  animation: ribbonVerticalSlide 520ms cubic-bezier(0.6, 0, 0.3, 1) 520ms forwards;
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  height: 34px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    180deg,
+    #b6842c 0%,
+    #f3d282 28%,
+    #fff1c2 50%,
+    #e0b151 74%,
+    #9f6f1f 100%
+  );
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+  z-index: 2;
+  animation: ribbonHorizontalSlide 520ms cubic-bezier(0.6, 0, 0.3, 1) 500ms forwards;
+}
+
+/* Central Luxury Gold Bow & Tag */
+.gift-bow-center {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation:
+    bowWiggle 460ms ease-in-out 60ms both,
+    bowUntiePop 520ms cubic-bezier(0.32, 0, 0.2, 1) 480ms forwards;
+}
+
+.gift-bow-svg {
+  width: 146px;
+  height: 112px;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+}
+
+.gift-tag-pill {
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  background: #faf5e8;
+  color: #4b0d1b;
+  border: 1.5px solid #e6be6c;
+  font-family: var(--font-festive);
+  font-size: 0.96rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+  white-space: nowrap;
+}
+
+/* Golden light flash right as the gift pops open */
+.gift-light-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(circle at 50% 44%, rgba(255, 241, 194, 0.92), rgba(243, 206, 126, 0.45) 36%, transparent 72%);
+  opacity: 0;
+  animation: giftFlashBurst 820ms ease-out 620ms forwards;
+}
+
+/* Golden foil shimmer sweep across the revealed card */
+.card-reveal-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 236, 179, 0.52) 48%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 236, 179, 0.45) 52%,
+    transparent 80%
+  );
+  transform: translateX(-135%);
+  animation: foilShimmerSweep 950ms cubic-bezier(0.25, 0.8, 0.25, 1) 1050ms forwards;
+}
+
+@keyframes giftBoxEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.86);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bowWiggle {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1.08) rotate(-6deg);
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(1.1) rotate(6deg);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.07) rotate(-4deg);
+  }
+}
+
+@keyframes bowUntiePop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05) rotate(0deg);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -68%) scale(1.26) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -130%) scale(0.45) rotate(28deg);
+  }
+}
+
+@keyframes ribbonHorizontalSlide {
+  0% {
+    opacity: 1;
+    transform: translateY(-50%) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(1.35) scaleY(0.15);
+  }
+}
+
+@keyframes ribbonVerticalSlide {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(1.25) scaleX(0.15);
+  }
+}
+
+@keyframes unwrapLeftDoor {
+  0% {
+    transform: translateX(0) rotateY(0deg);
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-106%) rotateY(-38deg);
+    opacity: 0;
+  }
+}
+
+@keyframes unwrapRightDoor {
+  0% {
+    transform: translateX(0) rotateY(0deg);
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(106%) rotateY(38deg);
+    opacity: 0;
+  }
+}
+
+@keyframes giftFlashBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  30% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes sceneRevealBloom {
+  0% {
+    transform: scale(1.08);
+    filter: brightness(1.18);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes contentRevealRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes foilShimmerSweep {
+  0% {
+    transform: translateX(-135%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(135%);
+    opacity: 0;
+  }
+}
+
 @keyframes fadeSlideUp {
   from {
     opacity: 0;

@@ -2,12 +2,12 @@
  * Main interactive application controller.
  */
 
-import { resolveRuntimeConfig } from './config.js';
-import { I18N, LANGUAGES, OPTION_KEYS, detectDefaultLanguage } from './i18n.js';
-import { PLACE_PALETTES, renderLandscapeSVG, renderIcon } from './scenes.js';
-import { audioEngine } from './audio.js';
-import { drawWishIcon } from './wishParticles.js';
-import { exportCardToPNG } from './exporter.js';
+import { resolveRuntimeConfig } from './config.js?v=2.3';
+import { I18N, LANGUAGES, OPTION_KEYS, detectDefaultLanguage } from './i18n.js?v=2.3';
+import { PLACE_PALETTES, renderLandscapeSVG, renderIcon } from './scenes.js?v=2.3';
+import { audioEngine } from './audio.js?v=2.3';
+import { drawWishIcon } from './wishParticles.js?v=2.3';
+import { exportCardToPNG } from './exporter.js?v=2.3';
 
 const runtime = resolveRuntimeConfig();
 audioEngine.configure({ assetBase: runtime.assetBase });
@@ -36,6 +36,7 @@ function readInitialState() {
     theme: params.get('t') === 'dark' ? 'dark' : 'light',
     view: hasSharedChoices ? 'reveal' : 'builder',
     hasRevealedOnce: hasSharedChoices,
+    justRevealed: hasSharedChoices,
     isSharedCard: hasSharedChoices,
     messageExpanded: false,
     soundOn: false,
@@ -112,10 +113,25 @@ function maybeStartAmbientMusic(explicitTrack) {
 function buildShareUrl({ overrideName, overrideMode, overrideLang, includeChoices = true } = {}) {
   const url = new URL(window.location.href);
   const targetMode = runtime.isStandalone ? runtime.mode : (overrideMode || runtime.mode);
+  const finalLang = overrideLang || state.lang;
+
+  // Normalize base path (strip trailing index.html or /fr/ /en/ subroutes)
+  let basePath = url.pathname
+    .replace(/\/index\.html$/, '/')
+    .replace(/\/(fr|en)\/?$/, '/');
+  if (!basePath.endsWith('/')) basePath += '/';
 
   if (!runtime.isStandalone && overrideMode) {
-    const cleanPath = url.pathname.replace(/\/clientes\/?(index\.html)?$/, '/').replace(/\/index\.html$/, '/');
-    url.pathname = targetMode === 'client' ? `${cleanPath}clientes/` : cleanPath;
+    const cleanPath = basePath.replace(/\/clientes\/?$/, '/');
+    basePath = targetMode === 'client' ? `${cleanPath}clientes/` : cleanPath;
+  }
+
+  // On standalone deploys, route FR and EN share links through /fr/ and /en/
+  // so WhatsApp shows French or English Open Graph title, description & preview image.
+  if (runtime.isStandalone && (finalLang === 'fr' || finalLang === 'en')) {
+    url.pathname = `${basePath}${finalLang}/`;
+  } else {
+    url.pathname = basePath;
   }
 
   url.search = '';
@@ -128,7 +144,6 @@ function buildShareUrl({ overrideName, overrideMode, overrideLang, includeChoice
   const finalName = overrideName !== undefined ? overrideName.trim() : state.name.trim();
   if (finalName) p.set('n', finalName);
 
-  const finalLang = overrideLang || state.lang;
   p.set('l', finalLang);
 
   if (includeChoices) {
@@ -162,6 +177,7 @@ class SnowAndWishEngine {
     this.ctx = canvas.getContext('2d');
     this.snowflakes = [];
     this.wishParticles = [];
+    this.burstParticles = [];
     this.raf = null;
     this.snowColor = '#ffffff';
     this.wish = state.wish;
@@ -210,6 +226,46 @@ class SnowAndWishEngine {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.w = rect.width;
     this.h = rect.height;
+  }
+
+  burst() {
+    const colors = ['#ffe799', '#f3c65f', '#ffffff', '#ff9f87', '#7ee8d2'];
+    this.burstParticles = [];
+    // 48 sparkling golden confetti bits exploding radially from bow center
+    for (let i = 0; i < 48; i += 1) {
+      const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.25;
+      const speed = 3.2 + Math.random() * 6.8;
+      this.burstParticles.push({
+        kind: 'confetti',
+        x: (this.w || 480) * 0.5,
+        y: (this.h || 620) * 0.44,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 2.2,
+        size: 3.5 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.25,
+        color: colors[i % colors.length],
+        life: 1,
+        decay: 0.011 + Math.random() * 0.009,
+      });
+    }
+    // 14 celebratory 2027 wish icons bursting outward from the gift
+    for (let i = 0; i < 14; i += 1) {
+      const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.2;
+      const speed = 2.6 + Math.random() * 5.2;
+      this.burstParticles.push({
+        kind: 'wish',
+        x: (this.w || 480) * 0.5,
+        y: (this.h || 620) * 0.44,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 2.4,
+        size: 16 + Math.random() * 9,
+        rot: (Math.random() - 0.5) * 0.6,
+        rotSpeed: (Math.random() - 0.5) * 0.09,
+        life: 1,
+        decay: 0.01 + Math.random() * 0.007,
+      });
+    }
   }
 
   shake() {
@@ -279,6 +335,36 @@ class SnowAndWishEngine {
       const effectiveAlpha = inTextZone ? wp.alpha * 0.45 : wp.alpha;
       drawWishIcon(ctx, this.wish, wp.x * this.w, wp.y * this.h, wp.size, wp.rot, this.isLight, effectiveAlpha);
     }
+
+    // 3. Celebratory radial gift-unwrap burst particles
+    if (this.burstParticles.length > 0) {
+      for (let i = this.burstParticles.length - 1; i >= 0; i -= 1) {
+        const b = this.burstParticles[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vx *= 0.975;
+        b.vy = b.vy * 0.975 + 0.14; // gentle gravity
+        b.rot += b.rotSpeed;
+        b.life -= b.decay;
+
+        if (b.life <= 0) {
+          this.burstParticles.splice(i, 1);
+          continue;
+        }
+
+        if (b.kind === 'wish') {
+          drawWishIcon(ctx, this.wish, b.x, b.y, b.size, b.rot, this.isLight, Math.min(1, b.life * 1.2));
+        } else {
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.rot);
+          ctx.globalAlpha = Math.min(1, b.life * 1.25);
+          ctx.fillStyle = b.color;
+          ctx.fillRect(-b.size * 0.6, -b.size * 0.35, b.size * 1.2, b.size * 0.7);
+          ctx.restore();
+        }
+      }
+    }
   }
 
   destroy() {
@@ -289,6 +375,49 @@ class SnowAndWishEngine {
 /* ==========================================================================
    Rendering
    ========================================================================== */
+function renderGiftWrapHTML(copy, recipient) {
+  return `
+    <div class="gift-wrap-overlay" aria-hidden="true">
+      <div class="gift-door gift-door-left"></div>
+      <div class="gift-door gift-door-right"></div>
+      <div class="gift-ribbon-h"></div>
+      <div class="gift-ribbon-v"></div>
+      <div class="gift-light-flash"></div>
+      <div class="gift-bow-center">
+        <svg class="gift-bow-svg" viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bowGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff0bc"/>
+              <stop offset="45%" stop-color="#eab956"/>
+              <stop offset="100%" stop-color="#9e6d1c"/>
+            </linearGradient>
+            <linearGradient id="bowGoldDeep" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8f5f14"/>
+              <stop offset="55%" stop-color="#dfa944"/>
+              <stop offset="100%" stop-color="#ffebb0"/>
+            </linearGradient>
+          </defs>
+          <!-- Hanging ribbon tails -->
+          <path d="M72 62 L44 112 L58 104 L68 114 L78 66 Z" fill="url(#bowGoldDeep)"/>
+          <path d="M88 62 L116 112 L102 104 L92 114 L82 66 Z" fill="url(#bowGoldDeep)"/>
+          <!-- Left & right satin loops -->
+          <path d="M78 56 C46 14, 6 24, 14 54 C20 76, 52 74, 78 60 Z" fill="url(#bowGold)" stroke="#fff3c9" stroke-width="1.4"/>
+          <path d="M82 56 C114 14, 154 24, 146 54 C140 76, 108 74, 82 60 Z" fill="url(#bowGold)" stroke="#fff3c9" stroke-width="1.4"/>
+          <!-- Inner loop shadows -->
+          <path d="M74 57 C52 34, 28 38, 30 53 C32 63, 52 63, 74 58 Z" fill="rgba(122,74,10,0.34)"/>
+          <path d="M86 57 C108 34, 132 38, 130 53 C128 63, 108 63, 86 58 Z" fill="rgba(122,74,10,0.34)"/>
+          <!-- Center knot -->
+          <rect x="68" y="45" width="24" height="24" rx="8" fill="url(#bowGold)" stroke="#fff5d4" stroke-width="1.5"/>
+          <!-- Sparkles around bow -->
+          <path d="M26 22 L28 28 L34 30 L28 32 L26 38 L24 32 L18 30 L24 28 Z" fill="#fff2c2"/>
+          <path d="M134 20 L135.8 25 L140.8 26.8 L135.8 28.6 L134 33.6 L132.2 28.6 L127.2 26.8 L132.2 25 Z" fill="#fff2c2"/>
+        </svg>
+        <div class="gift-tag-pill">✦ ${escapeHtml(copy.cardGreetingPrefix)} ${escapeHtml(recipient)} ✦</div>
+      </div>
+    </div>
+  `;
+}
+
 function renderCardHTML(copy) {
   const pal = PLACE_PALETTES[state.place]?.[state.theme] || PLACE_PALETTES.ocean.dark;
   const isLight = state.theme === 'light';
@@ -315,7 +444,7 @@ function renderCardHTML(copy) {
   return `
     <div
       id="holiday-card"
-      class="holiday-card ${isLight ? 'theme-light' : 'theme-dark'}"
+      class="holiday-card ${isLight ? 'theme-light' : 'theme-dark'} ${state.justRevealed ? 'is-revealing' : ''}"
       style="
         --card-surface: ${pal.surface};
         --card-accent: ${pal.accent};
@@ -323,6 +452,8 @@ function renderCardHTML(copy) {
         --card-border: ${pal.cardBorder};
       "
     >
+      ${state.justRevealed ? renderGiftWrapHTML(copy, recipient) : ''}
+      ${state.justRevealed ? '<div class="card-reveal-shimmer" aria-hidden="true"></div>' : ''}
       <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
 
       <div class="card-scene">
@@ -625,6 +756,23 @@ function renderApp() {
   bindCardInternalEvents();
   if (!isOnboarding) {
     mountSnowAndTilt();
+    if (state.justRevealed) {
+      // Fire radial confetti & 2027 wish icon explosion right when the golden bow unties
+      window.setTimeout(() => {
+        if (snowController) {
+          snowController.burst();
+          snowController.shake();
+        }
+      }, 620);
+
+      window.setTimeout(() => {
+        state.justRevealed = false;
+        const card = document.getElementById('holiday-card');
+        if (card) card.classList.remove('is-revealing');
+        document.querySelector('.gift-wrap-overlay')?.remove();
+        document.querySelector('.card-reveal-shimmer')?.remove();
+      }, 2050);
+    }
   }
 }
 
@@ -791,11 +939,16 @@ function bindEvents() {
         return;
       }
       state.hasRevealedOnce = true;
+      state.justRevealed = true;
       state.view = 'reveal';
       state.isSharedCard = false;
       state.messageExpanded = false;
       trackEvent('evento/descubrir-tarjeta', 'Tarjeta descubierta');
-      audioEngine.playChime();
+      if (typeof audioEngine.playRevealFanfare === 'function') {
+        audioEngine.playRevealFanfare();
+      } else {
+        audioEngine.playChime();
+      }
       renderApp();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });

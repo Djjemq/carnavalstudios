@@ -337,6 +337,21 @@ class HolidayAudioEngine {
       });
     });
   }
+
+  playRevealFanfare() {
+    if (this.mutedByUser) return;
+    if (!this.ensureContext()) return;
+    // Magical ascending holiday celesta/glockenspiel arpeggio timed with bow untying
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
+    notes.forEach((freq, idx) => {
+      this.playTone(freq, 0.85, {
+        wave: 'sine',
+        volume: 0.036,
+        filterHz: 3400,
+        delay: 0.35 + idx * 0.075,
+      });
+    });
+  }
 }
 
 export const audioEngine = new HolidayAudioEngine();
